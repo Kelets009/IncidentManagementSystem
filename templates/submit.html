@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Submit Incident | Gauteng EMS{% endblock %}
+
+{% block content %}
+<div class="login-shell submit-shell">
+    <section class="login-panel submit-panel" aria-labelledby="submit-heading">
+        <div class="brand-block">
+            <img src="{{ url_for('static', filename='emblem2.jpeg') }}" alt="Gauteng EMS Logo" class="logo" />
+            <div class="brand-core">
+                <p class="eyebrow">EMS Submission</p>
+                <h1 id="submit-heading">Submit a New Incident Report</h1>
+                <p class="subtext">Use this form to capture incident details, attach a PRF PDF, and send it to the tracking system.</p>
+            </div>
+        </div>
+
+        <div class="submit-grid">
+            <div class="form-column">
+                <form method="POST" action="{{ url_for('save') }}" enctype="multipart/form-data" autocomplete="off">
+                    <div class="form-group">
+                        <label for="incident">Incident Number</label>
+                        <input id="incident" name="incident" type="text" class="form-control" placeholder="Enter incident number" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="district">District</label>
+                        <select id="district" name="district" class="form-control" required>
+                            <option value="">Select district</option>
+                            {% for district in districts %}
+                            <option value="{{ district }}">{{ district }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="station">Station</label>
+                        <select id="station" name="station" class="form-control" required>
+                            <option value="">Select station</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="billing_class">Billing Class</label>
+                        <select id="billing_class" name="billing_class" class="form-control" required>
+                            <option value="">Select billing class</option>
+                            <option value="Emergency">Emergency</option>
+                            <option value="Non-Emergency">Non-Emergency</option>
+                            <option value="Interfacility Transfer">Interfacility Transfer</option>
+                            <option value="Medical Aid">Medical Aid</option>
+                            <option value="Self-Pay">Self-Pay</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="prf_file">PRF PDF</label>
+                        <input id="prf_file" name="prf_file" type="file" accept="application/pdf" class="form-control" />
+                    </div>
+                    <div class="form-footer">
+                        <button type="submit" class="btn-primary">Save Submission</button>
+                        <a href="{{ url_for('logout') }}" class="btn-secondary">Logout</a>
+                    </div>
+                </form>
+            </div>
+
+            <aside class="info-column">
+                <h3 style="margin-top:0;">Quick Tips</h3>
+                <p class="subtext">Please attach a clear PRF PDF. Use the station selector to route submissions to the correct managers. Submissions are time-stamped automatically.</p>
+
+                <hr />
+                <h4 style="margin-bottom:8px;">Fleet Links</h4>
+                <div class="fleet-buttons">
+                    <a href="https://forms.cloud.microsoft/r/13gk3MujUU" target="_blank" class="btn btn-warning">🚚 ACCESS COJ FLEET</a>
+                    <a href="https://forms.cloud.microsoft/r/eXhPk34DnP" target="_blank" class="btn btn-warning">🚚 ACCESS COE FLEET</a>
+                    <a href="https://forms.cloud.microsoft/r/dMgzEGLagn" target="_blank" class="btn btn-warning">🚚 ACCESS SED FLEET</a>
+                    <a href="https://forms.cloud.microsoft/r/6ktYAMyLQp" target="_blank" class="btn btn-warning">🚚 ACCESS COT FLEET</a>
+                    <a href="https://forms.cloud.microsoft/r/1Yi1W6H3mD" target="_blank" class="btn btn-warning">🚚 ACCESS WR FLEET</a>
+                </div>
+
+                <hr />
+                <p class="subtext" style="font-size:0.92rem;">Need help? Contact your administrator or use the Finance login for manager dashboards.</p>
+            </aside>
+        </div>
+    </section>
+</div>
+
+<script>
+const districtMap = JSON.parse('{{ districts_json | safe }}');
+const districtSelect = document.getElementById('district');
+const stationSelect = document.getElementById('station');
+
+console.log('District map loaded:', Object.keys(districtMap));
+
+function populateStations(district) {
+    const stations = districtMap[district] || [];
+    console.log('Populating stations for', district, ':', stations);
+    stationSelect.innerHTML = '<option value="">Select station</option>';
+    stations.forEach((name) => {
+        const option = document.createElement('option');
+        option.value = name;
+        option.textContent = name;
+        stationSelect.appendChild(option);
+    });
+}
+
+districtSelect?.addEventListener('change', function () {
+    console.log('District changed to:', this.value);
+    populateStations(this.value);
+});
+
+// On page load, populate stations if a district is already selected
+if (districtSelect && districtSelect.value) {
+    console.log('Pre-selected district found:', districtSelect.value);
+    populateStations(districtSelect.value);
+}
+</script>
+{% endblock %}

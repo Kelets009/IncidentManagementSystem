@@ -1,0 +1,101 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Login | Gauteng EMS{% endblock %}
+
+{% block content %}
+<div class="login-shell">
+    <section class="login-panel" aria-labelledby="login-heading">
+        <div class="brand-block">
+            <img src="{{ url_for('static', filename='emblem2.jpeg') }}" alt="Gauteng EMS Logo" class="logo">
+            <div class="brand-core">
+                <p class="eyebrow">Gauteng EMS Portal</p>
+                <h1 id="login-heading">{% if role == 'finance' %}Finance Login{% else %}EMS Frontline Login{% endif %}</h1>
+                <p class="subtext">Securely access incident reports, review submissions, and manage operational documents.</p>
+            </div>
+        </div>
+
+        {% if error %}
+        <div class="error-box" role="alert">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" autocomplete="off">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input id="username" type="text" name="username" class="form-control" placeholder="Enter your username" required autofocus>
+            </div>
+            {% if role == 'finance' %}
+            <div class="form-group">
+                <label for="credentials">Select Role</label>
+                <select id="credentials" name="credentials" class="form-control" required>
+                    <option value="">Choose your role</option>
+                    <option value="Administrator">Administrator</option>
+                    <option value="Supervisor">Supervisor</option>
+                </select>
+            </div>
+            {% else %}
+            <input type="hidden" name="credentials" value="Officer">
+            {% endif %}
+            {% if role == 'ems' %}
+            <div class="form-group">
+                <label for="district">Select District</label>
+                <select id="district" name="district" class="form-control" required>
+                    <option value="">Choose your district</option>
+                    {% for district in districts %}
+                    <option value="{{ district }}">{{ district }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% else %}
+            <input type="hidden" name="district" value="">
+            {% endif %}
+            <div class="form-group" style="position:relative;">
+                <label for="password">Password</label>
+                <input id="password" type="password" name="password" class="form-control" placeholder="Enter your password" required>
+                <button type="button" id="toggle-password" class="password-toggle">Show</button>
+            </div>
+            <button type="submit" class="btn-primary">Login</button>
+        </form>
+
+        <div class="link-block">
+            <a href="/">← Return to the home portal</a>
+        </div>
+    </section>
+
+    <footer class="footer" aria-label="Partners and service logos">
+        <img src="{{ url_for('static', filename='newGGT.jpeg') }}" alt="GGT logo" class="footer-logo">
+    </footer>
+</div>
+<style>
+    #toggle-password.password-toggle {
+        position: absolute;
+        right: 14px;
+        top: 36px;
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.18);
+        color: white;
+        font-size: 0.85rem;
+        padding: 0.35rem 0.6rem;
+        border-radius: 0.35rem;
+        cursor: pointer;
+        transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+    #toggle-password.password-toggle:hover {
+        transform: scale(1.04);
+        background: rgba(255,255,255,0.16);
+    }
+    #toggle-password.password-toggle:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(255,255,255,0.12);
+    }
+</style>
+<script>
+    const togglePassword = document.getElementById('toggle-password');
+    const passwordInput = document.getElementById('password');
+    togglePassword?.addEventListener('click', () => {
+        if (!passwordInput) return;
+        const type = passwordInput.type === 'password' ? 'text' : 'password';
+        passwordInput.type = type;
+        togglePassword.textContent = type === 'password' ? 'Show' : 'Hide';
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Gauteng EMS Portal{% endblock %}
+
+{% block content %}
+<div class="login-shell">
+    <section class="login-panel" aria-labelledby="portal-heading">
+        <div class="brand-block">
+            <img src="{{ url_for('static', filename='emblem2.jpeg') }}" alt="Gauteng EMS Logo" class="logo" />
+            <div class="brand-core">
+                <p class="eyebrow">Gauteng EMS Portal</p>
+                <h1 id="portal-heading">Welcome to the EMS Submission Portal</h1>
+                <p class="subtext">Quick, secure incident submissions for frontline teams — no login required.</p>
+                <div class="hero-cta" style="margin-top:12px; display:flex; gap:10px; align-items:center;">
+                    <a id="start-submit" href="{{ url_for('submit_page') }}" class="btn-primary">Start Submission</a>
+                    <button id="learn-more" class="btn-link">How it works</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-panel">
+            <a href="{{ url_for('submit_page') }}" class="btn-primary">EMS Frontline Submit (no login)</a>
+            <a href="{{ url_for('login', role='finance') }}" class="btn-secondary">Finance / Admin Login</a>
+        </div>
+
+        <div class="link-block">
+            <p class="subtext">Need help? Contact your system administrator for credentials and access instructions.</p>
+        </div>
+    </section>
+
+    <footer class="footer" aria-label="Partners and service logos">
+        <img src="{{ url_for('static', filename='newGGT.jpeg') }}" alt="GGT logo" class="footer-logo" />
+    </footer>
+</div>
+<div id="how-it-works" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); align-items:center; justify-content:center;">
+    <div style="background:#fff; padding:20px; border-radius:8px; max-width:520px; margin:40px auto;">
+        <h3>How EMS submissions work</h3>
+        <ul>
+            <li>Fill in the incident details and optionally upload a PDF PRF.</li>
+            <li>Provide district and station so managers can see your report.</li>
+            <li>No login required — submissions are quick and anonymous.</li>
+        </ul>
+        <div style="text-align:right; margin-top:12px;"><button id="close-how" class="btn-secondary">Close</button></div>
+    </div>
+</div>
+<script>
+document.getElementById('learn-more').addEventListener('click', function(e){
+  e.preventDefault();
+  document.getElementById('how-it-works').style.display = 'flex';
+});
+document.getElementById('close-how').addEventListener('click', function(){
+  document.getElementById('how-it-works').style.display = 'none';
+});
+</script>
+{% endblock %}

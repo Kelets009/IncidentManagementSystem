@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}EMS District Setup | Gauteng EMS{% endblock %}
+
+{% block content %}
+<div class="page-shell" style="padding: 40px 24px; display:flex; justify-content:center;">
+    <div style="max-width:520px; width:100%; background: rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 32px; color:white;">
+        <h1 style="font-size:1.8rem; margin-bottom:8px; color:#FFD700;">EMS District Setup</h1>
+        {% if username %}
+        <p style="margin-bottom:8px; font-size:1rem; opacity:0.95;">Welcome, <strong>{{ username }}</strong> - <span style="text-transform:uppercase; letter-spacing:1px;">{{ role }}</span></p>
+        {% endif %}
+        <p style="margin-bottom:24px; opacity:0.85;">Select the district you operate from so the EMS portal shows your fleet link and relevant controls.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div style="margin-bottom:16px; padding:12px 16px; border-radius:12px; background: rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.20);">
+                        <strong>{{ message }}</strong>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('set_district') }}">
+            <label for="selected_district" style="display:block; margin-bottom:10px; font-weight:700;">Choose your EMS district</label>
+            <select id="selected_district" name="selected_district" required style="width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.25); background:white; color:black;">
+                <option value="" style="color:black;">Select district</option>
+                {% for district in districts %}
+                <option value="{{ district }}" style="color:black;">{{ district }}</option>
+                {% endfor %}
+            </select>
+
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:24px;">
+                <button type="submit" class="btn-primary" style="padding:12px 18px;">Continue</button>
+                <a href="{{ url_for('logout') }}" class="btn btn-outline-light" style="padding:12px 18px; border:1px solid rgba(255,255,255,0.5); text-decoration:none; color:white;">Logout</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

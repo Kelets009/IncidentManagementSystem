@@ -1,0 +1,266 @@
+:root {
+  color-scheme: dark;
+  --bg-primary: #041e42;
+  --bg-surface: rgba(255, 255, 255, 0.95);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --accent: #0052cc;
+  --accent-strong: #003b99;
+  --border: rgba(15, 23, 42, 0.12);
+  --shadow: 0 28px 90px rgba(12, 31, 72, 0.18);
+  --surface-muted: #f8fafc;
+  --surface-strong: #f1f5f9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  min-height: 100vh;
+  color: var(--text-primary);
+  background: linear-gradient(180deg, #0c2d66, #081d44);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 27, 79, 0.08);
+  pointer-events: none;
+}
+
+.page-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+}
+
+.login-shell {
+  width: 100%;
+  max-width: 540px;
+}
+
+.login-panel,
+.section-panel,
+.portal-card,
+.table-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(20px);
+}
+
+.login-panel {
+  padding: 36px 34px;
+}
+
+.brand-block,
+.brand-core,
+.form-panel,
+.portal-card,
+.table-panel {
+  display: grid;
+  gap: 18px;
+}
+
+.brand-block {
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.logo {
+  width: 72px;
+  justify-self: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  padding: 10px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: #0f172a;
+}
+
+h1 {
+  font-size: clamp(2rem, 3vw, 2.4rem);
+  line-height: 1.05;
+}
+
+.subtext,
+.card-copy,
+.empty-copy {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.form-group {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+label {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+input.form-control,
+select.form-control,
+textarea.form-control {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 1rem;
+  color: var(--text-primary);
+  background: white;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input.form-control:focus,
+select.form-control:focus,
+textarea.form-control:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(0, 82, 204, 0.14);
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-tertiary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  padding: 14px 20px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.btn-warning {
+  background: #ffb020;
+  color: #0b1220;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display:inline-block;
+  text-decoration:none;
+}
+
+.btn-warning:hover { filter: brightness(0.95); transform: translateY(-1px); }
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--accent-strong);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-strong);
+}
+
+.link-block {
+  padding-top: 10px;
+}
+
+.link-block a {
+  color: #475569;
+  text-decoration: none;
+}
+
+.link-block a:hover {
+  color: var(--accent);
+}
+
+.error-box {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #fff1f0;
+  border: 1px solid #fecaca;
+  color: #9f1239;
+}
+
+.footer {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  align-items: center;
+}
+
+.footer-logo {
+  height: 38px;
+  opacity: 0.9;
+}
+
+@media (max-width: 640px) {
+  .login-panel {
+    padding: 28px 22px;
+  }
+}
+
+/* Submission page: wider, landscape-oriented professional layout */
+.submit-shell {
+  width: 100%;
+  max-width: 1200px;
+}
+.submit-panel {
+  padding: 28px 28px;
+  border-radius: 16px;
+}
+.submit-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 28px;
+  align-items: start;
+}
+.form-column {
+  padding: 6px 6px 6px 6px;
+}
+.info-column {
+  background: linear-gradient(180deg, #f8fafc, #ffffff);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+}
+.form-footer { display:flex; gap:12px; align-items:center; margin-top:8px; }
+.fleet-buttons .btn { display:block; width:100%; margin-bottom:8px; border-radius:10px; padding:10px 12px; }
+
+@media (max-width: 900px) {
+  .submit-grid { grid-template-columns: 1fr; }
+  .login-shell { max-width: 920px; }
+}
